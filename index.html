@@ -295,6 +295,22 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
     }
+
+    /* ===== Formulário em pop-up ===== */
+    .lead-modal { width: min(560px, calc(100% - 24px)); max-height: 92vh; max-height: 92dvh; padding: 0; border: 0; border-radius: 6px; background: #F2F2F1; color: var(--ink); overflow-y: auto; }
+    .lead-modal::backdrop { background: rgba(0, 0, 0, .35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+    .lead-form { padding: 28px 24px; display: grid; gap: 18px; }
+    .lead-form h2 { font-family: var(--serif); font-size: 30px; line-height: 1.1; margin: 0; padding-right: 32px; }
+    .lead-form p { margin: 0; color: var(--muted); }
+    .lead-form label, .lead-form legend { display: grid; gap: 6px; font-weight: 500; }
+    .lead-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    .lead-form legend { margin-bottom: 8px; }
+    .lead-form .option { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; padding: 10px 12px; margin-bottom: 6px; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+    .lead-form input[type=text], .lead-form input[type=tel], .lead-form select { width: 100%; font: inherit; font-size: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink); }
+    .lead-form button[type=submit] { font: inherit; font-weight: 600; padding: 15px; border: 0; border-radius: 4px; background: var(--charcoal); color: var(--ivory); cursor: pointer; }
+    .lead-close { position: absolute; top: 10px; right: 12px; border: 0; background: none; font-size: 30px; line-height: 1; cursor: pointer; color: var(--ink); }
+    .lead-trap { position: absolute; left: -9999px; }
+    .lead-form small { color: var(--muted); }
   </style>
 </head>
 <body>
@@ -422,7 +438,7 @@
         <h2>Você está construindo seu negócio. Nós podemos cuidar da estrutura financeira.</h2>
         <p>Vamos entender sua operação e identificar como podemos ajudar.</p>
         <p><strong>Garantia de 30 dias:</strong> se não entregarmos seu financeiro organizado, com conciliação em dia e contas a pagar e a receber mapeadas, devolvemos 100% do valor. Prazo contado a partir do envio dos documentos e acessos.</p>
-        <a class="btn-light" href="https://wa.me/" target="_blank" rel="noopener">Solicitar uma conversa&nbsp; →</a>
+        <a class="btn-light" href="https://wa.me/5541995993139" target="_blank" rel="noopener">Solicitar uma conversa&nbsp; →</a>
       </div>
     </section>
   </main>
@@ -450,6 +466,79 @@
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     setInterval(changeSlide, 4500);
   }
+</script>
+
+<dialog class="lead-modal" id="lead-modal" aria-labelledby="lead-title">
+  <button type="button" class="lead-close" aria-label="Fechar">&times;</button>
+  <form class="lead-form" id="lead-form">
+    <h2 id="lead-title">Diagnóstico Financeiro da sua Empresa</h2>
+    <p>Você não precisa entender de números ou planilhas. Responda abaixo e receba os próximos passos em até 24h.</p>
+    <fieldset>
+      <legend>Qual é hoje a maior dor na gestão financeira do seu negócio?</legend>
+        <label class="option"><input type="radio" name="dor" value="Não sei quanto posso tirar pra mim sem prejudicar a empresa" required><span>Não sei quanto posso tirar pra mim sem prejudicar a empresa</span></label>
+        <label class="option"><input type="radio" name="dor" value="Tomo decisões importantes no feeling, sem saber se os números sustentam" required><span>Tomo decisões importantes no feeling, sem saber se os números sustentam</span></label>
+        <label class="option"><input type="radio" name="dor" value="Não sei se vai sobrar ou faltar dinheiro nos próximos meses" required><span>Não sei se vai sobrar ou faltar dinheiro nos próximos meses</span></label>
+        <label class="option"><input type="radio" name="dor" value="Sei que estou vendendo, mas não sei quanto realmente sobra de lucro" required><span>Sei que estou vendendo, mas não sei quanto realmente sobra de lucro</span></label>
+        <label class="option"><input type="radio" name="dor" value="O dinheiro entra e sai rápido, e não sei te dizer pra onde vai" required><span>O dinheiro entra e sai rápido, e não sei te dizer pra onde vai</span></label>
+        <label class="option"><input type="radio" name="dor" value="Perco tempo tentando organizar isso sozinho, em vez de tocar o negócio" required><span>Perco tempo tentando organizar isso sozinho, em vez de tocar o negócio</span></label>
+        <label class="option"><input type="radio" name="dor" value="Outro" required><span>Outro</span></label>
+      <input type="text" name="dor_outro" aria-label="Descreva a sua dor" placeholder="Conte em poucas palavras" maxlength="200" hidden>
+    </fieldset>
+    <label>Setor do negócio
+      <select name="setor" required><option value="">Selecione</option><option>Serviços</option><option>Comércio/Varejo</option><option>Indústria</option><option>E-commerce</option><option>Outros</option></select>
+    </label>
+    <label>Faturamento médio mensal
+      <select name="faturamento" required><option value="">Selecione</option><option>Até R$ 15 mil</option><option>R$ 15 a 30 mil</option><option>R$ 30 a 50 mil</option><option>R$ 50 a 100 mil</option><option>R$ 100 a 500 mil</option><option>Acima de R$ 500 mil</option></select>
+    </label>
+    <label>Seu nome <input type="text" name="nome" autocomplete="name" maxlength="100" required></label>
+    <label>Nome da empresa <input type="text" name="empresa" autocomplete="organization" maxlength="100" required></label>
+    <label>Seu WhatsApp (com DDD) <input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(41) 90000-0000" maxlength="20" required></label>
+    <input class="lead-trap" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit">Enviar e abrir o WhatsApp</button>
+    <small>Ao enviar, você concorda que a Aeterna guarde estas respostas e entre em contato pelo WhatsApp.</small>
+  </form>
+</dialog>
+<script>
+  // Cole aqui a URL do app da Web do Google Apps Script (termina em /exec)
+  const SHEET_URL = "";
+  const WHATSAPP = "5541995993139";
+
+  const modal = document.getElementById("lead-modal");
+  const form = document.getElementById("lead-form");
+  const other = form.elements.dor_outro;
+  const phone = form.elements.whatsapp;
+
+  document.querySelectorAll('a[href="#contato"], a[href^="https://wa.me/"]').forEach((link) => {
+    if (link.textContent.includes("método") || !modal.showModal) return;
+    link.addEventListener("click", (e) => { e.preventDefault(); modal.showModal(); });
+  });
+  modal.querySelector(".lead-close").addEventListener("click", () => modal.close());
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+
+  form.addEventListener("change", (e) => {
+    if (e.target.name !== "dor") return;
+    other.hidden = e.target.value !== "Outro";
+    other.required = !other.hidden;
+  });
+  phone.addEventListener("input", () => phone.setCustomValidity(""));
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const digits = phone.value.replace(/\D/g, "");
+    if (digits.length < 10) {
+      phone.setCustomValidity("Digite o número com DDD");
+      phone.reportValidity();
+      return;
+    }
+    const data = new URLSearchParams(new FormData(form));
+    if (SHEET_URL && !data.get("site")) {
+      fetch(SHEET_URL, { method: "POST", mode: "no-cors", body: data, keepalive: true }).catch(() => {});
+    }
+    const dor = data.get("dor") === "Outro" ? data.get("dor_outro") : data.get("dor");
+    const text = `Olá! Sou ${data.get("nome")}, da ${data.get("empresa")}. Minha principal dor hoje: ${dor}`;
+    modal.close();
+    window.location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+  });
 </script>
 </body>
 </html>

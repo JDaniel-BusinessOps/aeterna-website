@@ -2,6 +2,9 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <!-- Só permite o que o site usa: o próprio site, as fontes do Google, as fotos do Unsplash e o envio do formulário -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.unsplash.com; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#272B36">
   <title>Aeterna Equity Consulting — BPO Financeiro</title>
@@ -325,7 +328,7 @@
     <nav class="nav container">
       <a class="brand" href="#inicio" aria-label="Aeterna Equity Consulting — início"><strong>AETERNA</strong><small>Equity Consulting</small></a>
       <div class="nav-links">
-        <a href="#servicos">Serviços</a><a href="#metodo">Método</a><a href="#sobre">Sobre</a><a href="#faq">FAQ</a>
+        <a href="#servicos">Serviços</a><a href="#metodo">Método</a><a href="#sobre">Sobre</a><a href="recursos/">Recursos</a><a href="#faq">FAQ</a>
         <a class="nav-cta" href="#contato">Fale conosco</a>
       </div>
     </nav>
@@ -446,27 +449,10 @@
   <footer>
     <div class="container footer-inner">
       <a class="brand" href="#inicio" aria-label="Aeterna Equity Consulting — início"><strong>AETERNA</strong><small>Equity Consulting</small></a>
-      <div class="footer-links"><a href="#servicos">Serviços</a><a href="#metodo">Método</a><a href="#sobre">Sobre</a><a href="#faq">FAQ</a></div>
+      <div class="footer-links"><a href="#servicos">Serviços</a><a href="#metodo">Método</a><a href="#sobre">Sobre</a><a href="recursos/">Recursos</a><a href="#faq">FAQ</a></div>
       <div class="footer-note">Privacidade &nbsp;·&nbsp; Termos &nbsp;·&nbsp; © Aeterna Equity Consulting</div>
     </div>
   </footer>
-<script>
-  const slides = document.querySelectorAll(".mission-slide");
-
-  let currentSlide = 0;
-
-  function changeSlide() {
-    slides[currentSlide].classList.remove("active");
-
-    currentSlide = (currentSlide + 1) % slides.length;
-
-    slides[currentSlide].classList.add("active");
-  }
-
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setInterval(changeSlide, 4500);
-  }
-</script>
 
 <dialog class="lead-modal" id="lead-modal" aria-labelledby="lead-title">
   <button type="button" class="lead-close" aria-label="Fechar">&times;</button>
@@ -498,47 +484,6 @@
     <small>Ao enviar, você concorda que a Aeterna guarde estas respostas e entre em contato pelo WhatsApp.</small>
   </form>
 </dialog>
-<script>
-  // Cole aqui a URL do app da Web do Google Apps Script (termina em /exec)
-  const SHEET_URL = "https://script.google.com/macros/s/AKfycbxAcb4AxbslS3VkeoO1gwJrqdBGurnUVIz7O2zULaqAohINf7rBeZ04tztMop-hU0Iz/exec";
-  const WHATSAPP = "5541995993139";
-
-  const modal = document.getElementById("lead-modal");
-  const form = document.getElementById("lead-form");
-  const other = form.elements.dor_outro;
-  const phone = form.elements.whatsapp;
-
-  document.querySelectorAll('a[href="#contato"], a[href^="https://wa.me/"]').forEach((link) => {
-    if (link.textContent.includes("método") || !modal.showModal) return;
-    link.addEventListener("click", (e) => { e.preventDefault(); modal.showModal(); });
-  });
-  modal.querySelector(".lead-close").addEventListener("click", () => modal.close());
-  modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
-
-  form.addEventListener("change", (e) => {
-    if (e.target.name !== "dor") return;
-    other.hidden = e.target.value !== "Outro";
-    other.required = !other.hidden;
-  });
-  phone.addEventListener("input", () => phone.setCustomValidity(""));
-
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const digits = phone.value.replace(/\D/g, "");
-    if (digits.length < 10) {
-      phone.setCustomValidity("Digite o número com DDD");
-      phone.reportValidity();
-      return;
-    }
-    const data = new URLSearchParams(new FormData(form));
-    if (SHEET_URL && !data.get("site")) {
-      fetch(SHEET_URL, { method: "POST", mode: "no-cors", body: data, keepalive: true }).catch(() => {});
-    }
-    const dor = data.get("dor") === "Outro" ? data.get("dor_outro") : data.get("dor");
-    const text = `Olá! Sou ${data.get("nome")}, da ${data.get("empresa")}. Minha principal dor hoje: ${dor}`;
-    modal.close();
-    window.location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
-  });
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
